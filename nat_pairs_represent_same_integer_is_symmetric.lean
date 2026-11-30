@@ -5,4 +5,13 @@ import plus_comm
 open _root_ renaming nat_pairs_represent_same_integer → R
 
 theorem nat_pairs_represent_same_integer_is_symmetric { x y : ℕ × ℕ } : R x y → R y x := by
-  sorry
+  intro rxy
+  unfold R at rxy
+  unfold R
+  cases rxy with
+  | intro n h =>
+    apply Exists.intro n
+    have h1 := plus_comm y.fst x.snd
+    have h2 := plus_comm y.snd x.fst
+    rw [h1,h2]
+    exact h.symm
