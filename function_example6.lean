@@ -5,63 +5,51 @@ import zero_not_succ
 import lt_succ
 import zero_le
 import le_lt_is_lt
-import le_trans
-import lt_is_le
-open Classical
 
-#print ℕ_pos
-
-def ℕ_evens := { n : ℕ // ∃k : ℕ, 2 * k = n}
-
-theorem plus_one_gt_zero (n : ℕ)
-    : n + 1 > 0 := by
-  induction n
-  case zero =>
-    exact lt_succ 0
-  case succ h ih =>
-    change 0 < (h + 1).succ
-    unfold lt at ih ⊢
-    constructor
-    case left =>
-      exact le_trans 0 (h + 1) (h + 1).succ
-        ih.left (lt_is_le (lt_succ (h + 1)))
-    case right =>
-      apply zero_not_succ
-
-def f ( n : ℕ ) : ℕ_pos := ⟨ n + 1, plus_one_gt_zero n ⟩
-
-def evens ( n : ℕ ) : ℕ_evens := ⟨2 * n, ⟨n, rfl⟩⟩
-
-/--/
-def evens ( n : ℕ ) : ℕ_evens := by
-  unfold ℕ_evens
-  apply Subtype.mk
-  case val =>
-    exact 2 * n
-  case property =>
-    apply Exists.intro n
-    rfl
--/
+private theorem succ_is_plus_one ( n : ℕ )
+: n.succ = n + 1 := by
+  have h1 : n + 1 = (n + 0).succ := plus_succ n 0
+  have h2 : n + 0 = n := plus_zero n
+  rewrite [h2] at h1
+  exact h1.symm
 
 
-/- def f ( n : ℕ ) : ℕ_pos := by
-  unfold ℕ_pos
-  apply Subtype.mk
-  case val =>
-    exact n + 1
-  case property =>
-    exact plus_one_gt_zero n
--/
+private theorem plus_one_gt_zero ( n : ℕ )
+: n + 1 > 0 := by
+  have h1 := zero_le n
+  have h2 := lt_succ n
+  have h3 := succ_is_plus_one n
+  rw [h3] at h2
+  have h4 := le_lt_is_lt h1 h2
+  exact h4
+
+
+def f ( n : ℕ ) : ℕ_pos :=
+  ⟨n + 1, plus_one_gt_zero n⟩
+
 
 private theorem f_surj : surjective f := by
-  sorry
-
-def I := { n : ℕ // 1 ≤ n ∧ n ≤ 10 }
-def J := { n : ℕ // 2 ≤ n ∧ n ≤ 20 }
-
-private theorem from_I_plus_from_I_in_J ( a b : I )
-: 2 ≤ a.val + b.val ∧ a.val + b.val ≤ 20 := by
-  sorry
+  unfold surjective
+  intro x
+  have ⟨a, ha⟩ := x
+  cases a
+  case zero =>
+    unfold lt at ha
+    have ⟨hle, hne⟩ := ha
+    exfalso
+    apply hne
+    rfl
+  case succ k =>
+    apply Exists.intro k
+    apply Subtype.ext
+    change k + 1 = k.succ
+    have h : k + 1 = k.succ := by
+      change k + ℕ.succ ℕ.zero = ℕ.succ k
+      rewrite [plus_succ]
+      rewrite [plus_zero]
+      rfl
+    rewrite [h]
+    rfl
 
 def p ( a : I × I ) : J := sorry
 
@@ -70,11 +58,25 @@ def g ( x : ℕ_pos ) : ℕ := x.val
 def h ( x : ℕ ) : ℕ := 1 + x
 
 private theorem h_eq_gf : h = g ∘ f := by
-  sorry
+  funext n
+  unfold compose
+  change 1 + n = n + 1
+  exact plus_comm 1 n
+
 
 private theorem g_inj : injective g := by
-  sorry
+  unfold injective
+  intro a b hgab
+  apply Subtype.ext
+  change a.val = b.val at hgab
+  exact hgab
+
 
 private example : ∃ (V:Type) ( p : ℕ → V ) ( i : V → ℕ ),
 i ∘ p = h ∧ surjective p ∧ injective i := by
-  sorry
+  apply Exists.intro ℕ_pos
+  apply Exists.intro f
+  apply Exists.intro g
+  have h1 := And.intro f_surj g_inj
+  have h2 := And.intro h_eq_gf.symm h1
+  exact h2

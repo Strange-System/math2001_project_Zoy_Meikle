@@ -27,11 +27,22 @@ def power : ℕ → ℕ → ℕ
   | _, ℕ.zero => 1
   | n, ℕ.succ m => times n ( power n m ) 
 
-macro_rules
-| `($m + $n) => `(plus $m $n)
-| `($m * $n) => `(times $m $n)
-| `($n ^ $m) => `(power $n $m)
+--macro_rules
+--| `($m + $n) => `(plus $m $n)
+--| `($m * $n) => `(times $m $n)
+--| `($n ^ $m) => `(power $n $m)
 
+instance : Add ℕ where
+  add := plus
+
+instance : Mul ℕ where
+  mul := times
+
+instance : Pow ℕ ℕ where
+  pow := power
+
+-- @[simp] theorem ℕ.plus_notation { m n : ℕ } 
+-- : m + n = plus m n := rfl
 
 
 @[app_unexpander plus]
