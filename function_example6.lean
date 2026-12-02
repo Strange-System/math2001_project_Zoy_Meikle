@@ -51,16 +51,9 @@ private theorem f_surj : surjective f := by
     rewrite [h]
     rfl
 
-def g ( x : ℕ_pos ) : ℕ := by
-  have ⟨ a, ha ⟩ := x  /- this is how you break a subtype
-                          into the underlying element of the
-                          ambient set and the proof that it
-                          lies in the subset -/
-  exact a
+def p ( a : I × I ) : J := sorry
 
--- Here is a shorter way of defining the same g
--- def g ( x : ℕ_pos ) : ℕ := x.val
-
+def g ( x : ℕ_pos ) : ℕ := x.val
 
 def h ( x : ℕ ) : ℕ := 1 + x
 

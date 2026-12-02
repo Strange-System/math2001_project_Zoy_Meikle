@@ -4,11 +4,10 @@ import ne_succ
 theorem lt_succ (n : ℕ)
 : n < n.succ := by
   unfold lt
-  apply And.intro
-  case left =>
-    unfold le
-    apply Exists.intro 1
+  unfold le
+  constructor
+  ·
+    apply Exists.intro ℕ.zero.succ
     rfl
-  case right =>
-    exact ne_succ n
-
+  ·
+    apply ne_succ
