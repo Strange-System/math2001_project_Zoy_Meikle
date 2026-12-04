@@ -19,7 +19,7 @@ private def unexpandS : Lean.PrettyPrinter.Unexpander
 
 def pair_times ( x y : ℕ × ℕ ) : ℕ × ℕ := ⟨ x.1 * y.1 + x.2 * y.2, x.1 * y.2 + x.2 * y.1 ⟩
 
-private theorem pair_times_comm ( x y : ℕ × ℕ ) 
+private theorem pair_times_comm ( x y : ℕ × ℕ )
 : pair_times x y = pair_times y x := by
   sorry
 
@@ -49,5 +49,16 @@ private theorem c ( x1 y1 x2 y2 : ℕ × ℕ ) : R x1 x2 → R y1 y2 → f x1 y1
   sorry
 
 def ℤ.times : ℤ → ℤ → ℤ := by
-  sorry
-
+  apply Quotient.lift₂
+  case f =>
+    intro x y
+    obtain  ⟨a,b⟩ :=x
+    apply Quotient.mk
+    obtain ⟨c,d⟩ :=y
+    exact ⟨a*c+b*d,a*d+b*c⟩
+  case c =>
+    intro x1 y1 x2 y2 hx hy
+    dsimp
+    apply Quotient.sound
+    change R _ _ at *
+    exact well_defined hx hy
