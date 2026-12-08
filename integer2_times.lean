@@ -30,14 +30,19 @@ private theorem well_defined_one_sided ( x : ℕ × ℕ ) { y1 y2 : ℕ × ℕ }
 : R y1 y2 → R ( pair_times x y1 ) ( pair_times x y2 ) := by
   sorry
 
+
+
 private theorem well_defined { x1 y1 : ℕ × ℕ } { x2 y2 : ℕ × ℕ }
 : R x1 x2 → R y1 y2 → R ( pair_times x1 y1 ) ( pair_times x2 y2 ) := by
   sorry
- /- Lemma: ∀ a1, b1, c1, d1, a2, b2, c2, d2, ∈ ℕ,
-    (a1 + d1 = b1 + c2) -> (a2 + d2 = b2 + c2)
-    → R((a1c1 +b1d1, a1d1 + b1c1), (a2c2 + b2d2, a2d2 + b2c2))
 
-    Try a simpler problem: Lemma: im not writinh all tha out -/
+
+
+
+
+
+
+
 
 private def f ( x y : ℕ × ℕ ) : ℤ := by
   sorry

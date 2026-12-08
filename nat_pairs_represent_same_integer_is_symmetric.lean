@@ -22,3 +22,16 @@ theorem nat_pairs_represent_same_integer_is_symmetric2 { x y : ℕ × ℕ } : R 
   rw [plus_comm y.1 x.2]
   rw [plus_comm y.2 x.1]
   exact hn.symm
+
+
+theorem nat_pairs_represent_same_integer_is_symmetric3 { x y : ℕ × ℕ } : R x y → R y x := by
+  intro rxy
+  unfold R at rxy
+  unfold R
+  cases rxy with
+  | intro n h =>
+    apply Exists.intro n
+    have h1 := plus_comm y.fst x.snd
+    have h2 := plus_comm y.snd x.fst
+    rw [h1,h2]
+    exact h.symm
