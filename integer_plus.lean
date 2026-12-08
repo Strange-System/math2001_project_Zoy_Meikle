@@ -18,6 +18,26 @@ private theorem inter_change_middle (a b c d : ℕ) : (a+b)+(c+d)=(a+c)+(b+d):= 
 
 private theorem well_defined { x1 y1 : ℕ × ℕ } { x2 y2 : ℕ × ℕ }
 : R x1 x2 → R y1 y2 → R ( pair_plus x1 y1 ) ( pair_plus x2 y2 ) := by
+  intro hx hy
+  unfold R at hx
+  unfold R at hy
+  unfold R
+  unfold pair_plus
+  obtain ⟨ n, hn ⟩ := hx
+  obtain ⟨ m, hm ⟩ := hy
+  exists ( n + m )
+  change (x1.1 + y1.1) + (x2.2 + y2.2) + (n + m) =
+    (x1.2 + y1.2) + (x2.1 + y2.1) + (n + m)
+  calc
+    _ = (x1.1 + x2.2 + n) + (y1.1 + y2.2 + m) := by
+      ac_rfl
+    _ = (x1.2 + x2.1 + n) + (y1.2 + y2.1 + m) := by
+      rw [hn, hm]
+    _ = _ := by
+      ac_rfl
+
+private theorem well_defined2 { x1 y1 : ℕ × ℕ } { x2 y2 : ℕ × ℕ }
+: R x1 x2 → R y1 y2 → R ( pair_plus x1 y1 ) ( pair_plus x2 y2 ) := by
   unfold R
   intro rx1x2
   intro ry1y2

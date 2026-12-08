@@ -21,8 +21,10 @@ def pair_times ( x y : ℕ × ℕ ) : ℕ × ℕ := ⟨ x.1 * y.1 + x.2 * y.2, x
 
 private theorem pair_times_comm ( x y : ℕ × ℕ )
 : pair_times x y = pair_times y x := by
-  sorry
-
+  unfold pair_times
+  rewrite [times_comm x.1 y.1, times_comm x.2 y.2, times_comm x.1 y.2, times_comm x.2 y.1]
+  rewrite [plus_comm (y.2*x.1)]
+  rfl
 
 private theorem well_defined_one_sided ( x : ℕ × ℕ ) { y1 y2 : ℕ × ℕ }
 : R y1 y2 → R ( pair_times x y1 ) ( pair_times x y2 ) := by
@@ -52,10 +54,10 @@ def ℤ.times : ℤ → ℤ → ℤ := by
   apply Quotient.lift₂
   case f =>
     intro x y
-    obtain  ⟨a,b⟩ :=x
+    obtain ⟨ a, b ⟩ := x
     apply Quotient.mk
-    obtain ⟨c,d⟩ :=y
-    exact ⟨a*c+b*d,a*d+b*c⟩
+    obtain ⟨ c, d ⟩ := y
+    exact ⟨ a*c + b*d, a*d + b*c ⟩
   case c =>
     intro x1 y1 x2 y2 hx hy
     dsimp
