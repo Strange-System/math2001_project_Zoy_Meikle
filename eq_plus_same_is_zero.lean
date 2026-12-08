@@ -8,7 +8,6 @@ theorem eq_plus_same_is_zero {m n : ℕ} : m + n = m → n = 0 := by
   case zero =>
     intro h
     have h1 : ℕ.zero + n = n := by
-      unfold plus
       change n=n
       rfl
     rw [h1] at h
